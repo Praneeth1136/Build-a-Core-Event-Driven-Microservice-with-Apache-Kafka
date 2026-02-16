@@ -74,7 +74,6 @@ describe('End-to-End Integration', () => {
       await new Promise(r => setTimeout(r, 500));
       const getRes = await request(app).get('/events/processed').expect(200);
       const events = getRes.body;
-      console.log(`Attempt ${attempts}: Found ${events.length} events.`);
       
       const processedEvent = events.find(e => e.eventId === eventId);
       
